@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EnergyPilot Tesla authorization</title>
+</head>
+<body>
+  <main>
+    <h1>Tesla authorization received</h1>
+    <p id="status">Reading authorization response…</p>
+    <pre id="code"></pre>
+  </main>
+
+  <script>
+    const parameters = new URLSearchParams(window.location.search);
+    const code = parameters.get("code");
+    const error = parameters.get("error");
+    const status = document.getElementById("status");
+    const codeElement = document.getElementById("code");
+
+    if (code) {
+      status.textContent =
+        "Authorization succeeded. Copy the code below and return to EnergyPilot setup.";
+      codeElement.textContent = code;
+    } else if (error) {
+      status.textContent = "Tesla authorization failed: " + error;
+    } else {
+      status.textContent = "No authorization code was included.";
+    }
+  </script>
+</body>
+</html>
